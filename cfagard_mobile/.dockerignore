@@ -1,0 +1,6 @@
+# File: cfagard_mobile/.dockerignore
+.dart_tool
+.build
+build
+.git
+.gitignore

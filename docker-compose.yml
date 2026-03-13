@@ -1,0 +1,35 @@
+# File: docker-compose.yml
+services:
+  backend:
+    build:
+      context: ./cfagard_backend
+      dockerfile: Dockerfile
+    container_name: cfagard-backend
+    ports:
+      - "8000:8000"
+      - "5432:5432"
+      - "6379:6379"
+    environment:
+      DEBUG: "True"
+      POSTGRES_DB: cfagard
+      POSTGRES_USER: cfagard
+      POSTGRES_PASSWORD: cfagard
+      POSTGRES_HOST: 127.0.0.1
+      POSTGRES_PORT: 5432
+      REDIS_URL: redis://127.0.0.1:6379/1
+    volumes:
+      - ./cfagard_backend/core_ia/model:/app/core_ia/model
+
+  frontend:
+    build:
+      context: ./cfagard_mobile
+      dockerfile: Dockerfile
+    container_name: cfagard-frontend
+    depends_on:
+      - backend
+    ports:
+      - "8080:80"
+
+networks:
+  default:
+    name: cfagard-network
